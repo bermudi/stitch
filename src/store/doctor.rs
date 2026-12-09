@@ -161,7 +161,10 @@ pub fn doctor(repo_root: &Path, loaded: &Loaded, platform: &Platform) -> DoctorR
     findings.push(DoctorFinding {
         id: "store-count",
         severity: Severity::Info,
-        message: format!("{} stores configured", config.stores.len()),
+        message: match config.stores.len() {
+            1 => "1 store configured".to_string(),
+            n => format!("{n} stores configured"),
+        },
         path: None,
         hint: None,
     });

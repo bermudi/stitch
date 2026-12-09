@@ -786,11 +786,14 @@ target = "{target_str}"
     ));
     repo.cmd().arg("apply").assert().success();
 
+    // The store count is informational: it is not counted as an issue, and a
+    // single store reads "1 store", not "1 stores".
     repo.cmd()
         .arg("doctor")
         .assert()
         .success()
-        .stdout(contains("0 errors"));
+        .stdout(contains("[info]  1 store configured"))
+        .stdout(contains("0 issues (0 errors, 0 warnings)"));
 }
 
 #[test]
